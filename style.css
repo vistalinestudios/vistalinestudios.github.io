@@ -80,6 +80,24 @@ th, td {
 th { background: #141B33; color: #F5F1E8; }
 tbody tr:nth-child(even) td { background: #F5F1E8; }
 
+/* Art figure (real Vista Line Studios art on each guide page) */
+figure.art {
+  margin: 8px 0 24px;
+}
+figure.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #141B33;
+}
+figure.art figcaption {
+  margin-top: 8px;
+  font-size: 15px;
+  font-style: italic;
+  color: #555;
+}
+figure.art figcaption a { color: #03B6BC; }
+
 /* Shop call-to-action */
 .shop-cta {
   margin-top: 36px;
