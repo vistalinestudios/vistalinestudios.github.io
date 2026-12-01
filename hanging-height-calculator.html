@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanging Height Calculator — How High Should I Hang My Panorama?</title>
+<meta name="description" content="Free hanging height calculator: enter your eye level and print height to get the centre, top, and bottom edge heights for your panorama — on a bare wall or above a sofa.">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://vistalinestudios.github.io/hanging-height-calculator.html">
+<meta property="og:title" content="Hanging Height Calculator — How High Should I Hang My Panorama?">
+<meta property="og:description" content="Free hanging height calculator: enter your eye level and print height to get the centre, top, and bottom edge heights for your panorama — on a bare wall or above a sofa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vistalinestudios.github.io/hanging-height-calculator.html">
+<meta property="og:image" content="https://vistalinestudios.github.io/images/aurora-frozen-lake.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://vistalinestudios.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hanging Height Calculator",
+          "item": "https://vistalinestudios.github.io/hanging-height-calculator.html"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Hanging Height Calculator — Vista Line Studios",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CAD"
+      },
+      "description": "Free hanging height calculator: enter your eye level and print height to get the centre, top, and bottom edge heights for hanging a panorama.",
+      "url": "https://vistalinestudios.github.io/hanging-height-calculator.html"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Hanging Height Calculator — How High Should I Hang My Panorama?",
+      "url": "https://vistalinestudios.github.io/hanging-height-calculator.html",
+      "description": "Free hanging height calculator: enter your eye level and print height to get the centre, top, and bottom edge heights for your panorama — on a bare wall or above a sofa."
+    }
+  ]
+}
+</script>
+  <link rel="alternate" type="application/rss+xml" title="Vista Line Studios Guides" href="https://vistalinestudios.github.io/feed.xml">
+<style>
+.calc { background: #fff; border: 1px solid #141B33; padding: 20px; margin: 0 0 24px; }
+.calc label { display: block; font-weight: bold; margin: 14px 0 6px; }
+.calc label:first-child { margin-top: 0; }
+.calc input[type="number"] { width: 100%; max-width: 280px; padding: 10px 12px; font-size: 18px; border: 1px solid #141B33; font-family: Georgia, "Times New Roman", serif; }
+.calc .presets { margin: 4px 0 0; }
+.calc .presets button { margin: 6px 8px 0 0; padding: 8px 14px; font-size: 16px; font-family: Georgia, "Times New Roman", serif; background: #F5F1E8; color: #141B33; border: 1px solid #141B33; cursor: pointer; }
+.calc .presets button:hover, .calc .presets button.active { background: #141B33; color: #F5F1E8; }
+.calc .hint { font-size: 15px; color: #555; margin: 6px 0 0; }
+.calc .mode { margin: 14px 0 0; }
+.calc .mode button { margin: 6px 8px 0 0; padding: 8px 14px; font-size: 16px; font-family: Georgia, "Times New Roman", serif; background: #F5F1E8; color: #141B33; border: 1px solid #141B33; cursor: pointer; }
+.calc .mode button:hover, .calc .mode button.active { background: #141B33; color: #F5F1E8; }
+.calc-result { margin-top: 20px; padding: 16px 18px; background: #141B33; color: #F5F1E8; display: none; }
+.calc-result.show { display: block; }
+.calc-result .big { font-size: 40px; font-weight: bold; color: #FDCB58; line-height: 1.1; }
+.calc-result .verdict { font-size: 18px; margin-top: 6px; }
+.calc-result .detail { font-size: 16px; margin-top: 10px; color: #F5F1E8; }
+.calc-result .detail strong { color: #FDCB58; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <p class="brand"><a href="index.html">Vista Line Studios</a></p>
+  <p class="tagline">One line. Every horizon.</p>
+  <nav><a href="index.html">All guides</a></nav>
+</header>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Home</a> &gt; Hanging Height Calculator</nav>
+<h1>Hanging Height Calculator — How High Should I Hang My Panorama?</h1>
+
+<p class="answer">Galleries centre art at 57 inches from the floor — average standing eye level. Above a sofa, the rule changes: leave 6–10 inches between the sofa back and the bottom of the frame instead. Enter your numbers below and the calculator gives you the centre height and both edge heights for your print.</p>
+
+<div class="follow-card">
+  <p><strong>Follow Vista Line Studios on Gumroad</strong> for new art + free samples.</p>
+  <p><a href="https://vistalinestudios.gumroad.com?utm_source=github_pages&utm_medium=follow_card&utm_campaign=hub&utm_content=hanging-height-calculator">Follow on Gumroad</a></p>
+</div>
+
+<div class="calc">
+  <div class="mode">
+    <button type="button" id="modeWall" class="active">On a bare wall</button>
+    <button type="button" id="modeSofa">Above a sofa</button>
+  </div>
+
+  <div id="wallInputs">
+    <label for="eye">Your eye level (inches from the floor)</label>
+    <input type="number" id="eye" min="24" step="1" value="57" inputmode="numeric">
+    <p class="hint">57 inches is the gallery standard — average standing eye level. Measure your own if you want it exact.</p>
+  </div>
+
+  <div id="sofaInputs" style="display: none;">
+    <label for="sofaback">Sofa back height (inches from the floor)</label>
+    <input type="number" id="sofaback" min="12" step="1" value="36" inputmode="numeric">
+    <p class="hint">Measure from the floor to the top of the sofa back — usually 32–38 inches.</p>
+  </div>
+
+  <label for="printheight">Print height (inches)</label>
+  <input type="number" id="printheight" min="1" step="0.5" value="20" inputmode="decimal">
+  <div class="presets">
+    <button type="button" data-h="12">36 × 12 in</button>
+    <button type="button" data-h="16">48 × 16 in</button>
+    <button type="button" data-h="20" class="active">60 × 20 in</button>
+    <button type="button" data-h="24">72 × 24 in</button>
+    <button type="button" data-h="32">96 × 32 in</button>
+  </div>
+  <p class="hint">The height of a 3:1 panorama is one-third its width — a 60-inch print is 20 inches tall.</p>
+
+  <div class="calc-result" id="result" aria-live="polite">
+    <div class="big" id="centreOut"></div>
+    <div class="verdict" id="verdictOut"></div>
+    <div class="detail" id="detailOut"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var modeWall = document.getElementById('modeWall');
+  var modeSofa = document.getElementById('modeSofa');
+  var wallInputs = document.getElementById('wallInputs');
+  var sofaInputs = document.getElementById('sofaInputs');
+  var eyeInput = document.getElementById('eye');
+  var sofaBackInput = document.getElementById('sofaback');
+  var heightInput = document.getElementById('printheight');
+  var result = document.getElementById('result');
+  var centreOut = document.getElementById('centreOut');
+  var verdictOut = document.getElementById('verdictOut');
+  var detailOut = document.getElementById('detailOut');
+  var buttons = document.querySelectorAll('.presets button');
+  var mode = 'wall';
+
+  function fmt(n) {
+    var r = Math.round(n * 2) / 2;
+    return (r % 1 === 0) ? String(r) : r.toFixed(1);
+  }
+
+  function calc() {
+    var h = parseFloat(heightInput.value);
+    if (!h || h <= 0) {
+      result.classList.remove('show');
+      return;
+    }
+    var centre, bottom, top, verdict;
+    if (mode === 'wall') {
+      var eye = parseFloat(eyeInput.value);
+      if (!eye || eye <= 0) {
+        result.classList.remove('show');
+        return;
+      }
+      centre = eye;
+      bottom = eye - h / 2;
+      top = eye + h / 2;
+      verdict = 'Centre the print at eye level — ' + fmt(eye) +
+        ' inches from the floor. Mark the centre first, then measure half the height up and down.';
+    } else {
+      var back = parseFloat(sofaBackInput.value);
+      if (!back || back <= 0) {
+        result.classList.remove('show');
+        return;
+      }
+      bottom = back + 8;
+      centre = bottom + h / 2;
+      top = bottom + h;
+      verdict = 'Hang the bottom of the frame 8 inches above the sofa back — the middle of the 6\u201310 inch range — so the art and the sofa read as one group.';
+    }
+    centreOut.textContent = 'Centre at ' + fmt(centre) + ' inches';
+    verdictOut.textContent = verdict;
+    detailOut.innerHTML = 'Bottom edge: <strong>' + fmt(bottom) +
+      ' in</strong> from the floor &nbsp;·&nbsp; Top edge: <strong>' + fmt(top) +
+      ' in</strong> from the floor.';
+    result.classList.add('show');
+  }
+
+  function setMode(m) {
+    mode = m;
+    modeWall.classList.toggle('active', m === 'wall');
+    modeSofa.classList.toggle('active', m === 'sofa');
+    wallInputs.style.display = (m === 'wall') ? '' : 'none';
+    sofaInputs.style.display = (m === 'sofa') ? '' : 'none';
+    calc();
+  }
+  modeWall.addEventListener('click', function () { setMode('wall'); });
+  modeSofa.addEventListener('click', function () { setMode('sofa'); });
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      buttons.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      heightInput.value = btn.getAttribute('data-h');
+      calc();
+    });
+  });
+  eyeInput.addEventListener('input', calc);
+  sofaBackInput.addEventListener('input', calc);
+  heightInput.addEventListener('input', function () {
+    buttons.forEach(function (b) { b.classList.remove('active'); });
+    calc();
+  });
+  calc();
+})();
+</script>
+
+<figure class="art">
+  <img src="images/aurora-frozen-lake.jpg" alt="An aurora over a frozen lake at night — a Vista Line Studios panorama">
+  <figcaption>Aurora Frozen Lake — a Vista Line Studios panorama. A statement piece hangs at eye level, not above it. <a href="https://vistalinestudios.gumroad.com?utm_source=github_pages&utm_medium=guide_inline&utm_campaign=micro_tools&utm_content=hanging-height-calculator">See it in the shop</a>.</figcaption>
+</figure>
+
+<h2>The 57-inch rule</h2>
+
+<p>Galleries hang art with its centre at 57 inches from the floor — average standing eye level. It is the height most people look at a wall without tilting their head up or down, and it is the height your panorama should centre on when nothing sits beneath it. Measure your own eye level if you want it exact; the calculator takes any number.</p>
+
+<h2>Above a sofa, the rule changes</h2>
+
+<p>When furniture sits below the art, the sofa sets the height, not your eye. Leave 6–10 inches between the top of the sofa back and the bottom of the frame — closer and the art feels stacked on the sofa, further and the two stop reading as a group. The calculator uses 8 inches, the middle of the range.</p>
+
+<p>The most common mistake is hanging too high. A print centred at 65 inches puts its middle above most people's eye line, and the wall reads as empty below it. If your centre lands above 60 inches on a bare wall, step back and look — the art is probably higher than it needs to be.</p>
+
+<p>For the full sizing rule — two-thirds the sofa width, the size table, and what a 12K download prints — see <a href="what-size-panoramic-print-above-a-sofa.html">what size panoramic print above a sofa</a>, or check the size first with the <a href="sofa-visualizer.html">sofa visualizer</a>. Once it is hung, <a href="how-to-print-panoramic-wall-art-at-home.html">how to print it at home</a> covers the print itself.</p>
+
+<p>Vista Line Studios panoramas are true 12K masters — 12,288 × 4,096 pixels, 300 DPI — in $8 CAD Standard and $14 CAD Premium.</p>
+
+<p class="shop-cta">Browse the collection: <a href="https://vistalinestudios.gumroad.com?utm_source=github_pages&utm_medium=guide_inline&utm_campaign=micro_tools&utm_content=hanging-height-calculator">vistalinestudios.gumroad.com</a></p>
+</article>
+</main>
+<footer class="site-footer">
+<p>Vista Line Studios — Panoramic wall art. One line. Every horizon.<br>
+<a href="https://vistalinestudios.gumroad.com?utm_source=github_pages&utm_medium=guide_inline&utm_campaign=micro_tools&utm_content=hanging-height-calculator">Shop on Gumroad</a></p>
+</footer>
+</body>
+</html>

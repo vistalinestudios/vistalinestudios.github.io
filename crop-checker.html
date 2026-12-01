@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop Checker — Will My Photo Crop to a Panorama?</title>
+<meta name="description" content="Free crop checker: enter your photo's pixel width and height and see which panoramic ratios it can fill — 3:1, 2:1, or 16:9 — and how big each one prints at 300 DPI.">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://vistalinestudios.github.io/crop-checker.html">
+<meta property="og:title" content="Crop Checker — Will My Photo Crop to a Panorama?">
+<meta property="og:description" content="Free crop checker: enter your photo's pixel width and height and see which panoramic ratios it can fill — 3:1, 2:1, or 16:9 — and how big each one prints at 300 DPI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vistalinestudios.github.io/crop-checker.html">
+<meta property="og:image" content="https://vistalinestudios.github.io/images/canyon-golden-hour.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://vistalinestudios.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Crop Checker",
+          "item": "https://vistalinestudios.github.io/crop-checker.html"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Crop Checker — Vista Line Studios",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CAD"
+      },
+      "description": "Free crop checker: enter a photo's pixel dimensions and see which panoramic ratios it can fill, what gets cropped away, and how big each one prints.",
+      "url": "https://vistalinestudios.github.io/crop-checker.html"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Crop Checker — Will My Photo Crop to a Panorama?",
+      "url": "https://vistalinestudios.github.io/crop-checker.html",
+      "description": "Free crop checker: enter your photo's pixel width and height and see which panoramic ratios it can fill — 3:1, 2:1, or 16:9 — and how big each one prints at 300 DPI."
+    }
+  ]
+}
+</script>
+  <link rel="alternate" type="application/rss+xml" title="Vista Line Studios Guides" href="https://vistalinestudios.github.io/feed.xml">
+<style>
+.calc { background: #fff; border: 1px solid #141B33; padding: 20px; margin: 0 0 24px; }
+.calc label { display: block; font-weight: bold; margin: 14px 0 6px; }
+.calc label:first-child { margin-top: 0; }
+.calc input[type="number"] { width: 100%; max-width: 280px; padding: 10px 12px; font-size: 18px; border: 1px solid #141B33; font-family: Georgia, "Times New Roman", serif; }
+.calc .presets { margin: 4px 0 0; }
+.calc .presets button { margin: 6px 8px 0 0; padding: 8px 14px; font-size: 16px; font-family: Georgia, "Times New Roman", serif; background: #F5F1E8; color: #141B33; border: 1px solid #141B33; cursor: pointer; }
+.calc .presets button:hover, .calc .presets button.active { background: #141B33; color: #F5F1E8; }
+.calc .hint { font-size: 15px; color: #555; margin: 6px 0 0; }
+.calc-result { margin-top: 20px; padding: 16px 18px; background: #141B33; color: #F5F1E8; display: none; }
+.calc-result.show { display: block; }
+.calc-result .big { font-size: 28px; font-weight: bold; color: #FDCB58; line-height: 1.2; }
+.calc-result .verdict { font-size: 18px; margin-top: 6px; }
+.calc-result .detail { font-size: 16px; margin-top: 10px; color: #F5F1E8; }
+.calc-result .detail strong { color: #FDCB58; }
+.calc-result table { margin-top: 14px; }
+.calc-result table td, .calc-result table th { border-color: #F5F1E8; }
+.calc-result table th { background: #FDCB58; color: #141B33; }
+.calc-result table td { background: #141B33; color: #F5F1E8; }
+.calc-result table tbody tr:nth-child(even) td { background: #1e2745; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <p class="brand"><a href="index.html">Vista Line Studios</a></p>
+  <p class="tagline">One line. Every horizon.</p>
+  <nav><a href="index.html">All guides</a></nav>
+</header>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Home</a> &gt; Crop Checker</nav>
+<h1>Crop Checker — Will My Photo Crop to a Panorama?</h1>
+
+<p class="answer">A panorama is a crop, not a stretch — your photo has to be wide enough for the ratio you want. Enter the pixel width and height below and the checker shows which ratios your photo can fill (3:1, 2:1, 16:9), what gets cropped away for each one, and how big each prints at 300 DPI.</p>
+
+<div class="follow-card">
+  <p><strong>Follow Vista Line Studios on Gumroad</strong> for new art + free samples.</p>
+  <p><a href="https://vistalinestudios.gumroad.com?utm_source=github_pages&utm_medium=follow_card&utm_campaign=hub&utm_content=crop-checker">Follow on Gumroad</a></p>
+</div>
+
+<div class="calc">
+  <label for="pxw">Image width (pixels)</label>
+  <input type="number" id="pxw" min="1" step="1" value="12288" inputmode="numeric">
+  <label for="pxh">Image height (pixels)</label>
+  <input type="number" id="pxh" min="1" step="1" value="4096" inputmode="numeric">
+  <div class="presets">
+    <button type="button" data-w="12288" data-h="4096" class="active">12K — 12,288 × 4,096</button>
+    <button type="button" data-w="8192" data-h="4096">8K — 8,192 × 4,096</button>
+    <button type="button" data-w="3840" data-h="2160">4K — 3,840 × 2,160</button>
+    <button type="button" data-w="4032" data-h="3024">Phone photo — 4,032 × 3,024</button>
+  </div>
+  <p class="hint">Find the pixels in your photo app's info panel — the file's real dimensions, not the DPI label.</p>
+
+  <div class="calc-result" id="result" aria-live="polite">
+    <div class="big" id="ratioOut"></div>
+    <div class="verdict" id="verdictOut"></div>
+    <div class="detail">
+      <table>
+        <thead>
+          <tr><th>Ratio</th><th>Crop</th><th>Result</th><th>Prints at 300 DPI</th></tr>
+        </thead>
+        <tbody id="rowsOut"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var wInput = document.getElementById('pxw');
+  var hInput = document.getElementById('pxh');
+  var result = document.getElementById('result');
+  var ratioOut = document.getElementById('ratioOut');
+  var verdictOut = document.getElementById('verdictOut');
+  var rowsOut = document.getElementById('rowsOut');
+  var buttons = document.querySelectorAll('.presets button');
+  var RATIOS = [
+    { name: '3:1', r: 3, label: 'Panorama' },
+    { name: '2:1', r: 2, label: 'Wide' },
+    { name: '16:9', r: 16 / 9, label: 'Frame TV' }
+  ];
+
+  function fmt(n) { return n.toLocaleString('en-US'); }
+
+  function calc() {
+    var w = parseFloat(wInput.value);
+    var h = parseFloat(hInput.value);
+    if (!w || w <= 0 || !h || h <= 0) {
+      result.classList.remove('show');
+      return;
+    }
+    var imgRatio = w / h;
+    var exact = [];
+    var rows = '';
+    var leastLoss = null;
+    RATIOS.forEach(function (t) {
+      var crop, rw, rh;
+      if (Math.abs(imgRatio - t.r) < 0.005) {
+        crop = 'Fits exactly';
+        rw = Math.round(w); rh = Math.round(h);
+        exact.push(t.name);
+      } else if (imgRatio > t.r) {
+        rw = Math.round(h * t.r); rh = Math.round(h);
+        var cut = Math.round(w - rw);
+        crop = 'Crop ' + fmt(cut) + ' px from the sides';
+      } else {
+        rw = Math.round(w); rh = Math.round(w / t.r);
+        var cutH = Math.round(h - rh);
+        crop = 'Crop ' + fmt(cutH) + ' px top and bottom';
+      }
+      var kept = (rw * rh) / (w * h);
+      if (!leastLoss || kept > leastLoss.kept) {
+        leastLoss = { name: t.name, kept: kept };
+      }
+      var at300 = (rw / 300).toFixed(1);
+      rows += '<tr><td>' + t.name + ' (' + t.label + ')</td><td>' + crop +
+        '</td><td>' + fmt(rw) + ' \u00d7 ' + fmt(rh) + ' px</td><td>' + at300 +
+        ' in wide</td></tr>';
+    });
+    ratioOut.textContent = fmt(Math.round(w)) + ' \u00d7 ' + fmt(Math.round(h)) +
+      ' px — ' + imgRatio.toFixed(2) + ':1';
+    if (exact.length > 0) {
+      verdictOut.textContent = 'Your photo is already ' + exact.join(' and ') +
+        ' — no crop needed for that shape. The other ratios trim the frame; check the table to see what you lose.';
+    } else {
+      var lost = Math.round((1 - leastLoss.kept) * 100);
+      verdictOut.textContent = 'Your photo fills all three ratios, but each one crops something away. The closest fit is ' +
+        leastLoss.name + ', keeping ' + Math.round(leastLoss.kept * 100) +
+        '% of the frame (' + lost + '% cropped). Check the table before you cut.';
+    }
+    rowsOut.innerHTML = rows;
+    result.classList.add('show');
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      buttons.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      wInput.value = btn.getAttribute('data-w');
+      hInput.value = btn.getAttribute('data-h');
+      calc();
+    });
+  });
+  wInput.addEventListener('input', function () {
+    buttons.forEach(function (b) { b.classList.remove('active'); });
+    calc();
+  });
+  hInput.addEventListener('input', function () {
+    buttons.forEach(function (b) { b.classList.remove('active'); });
+    calc();
+  });
+  calc();
+})();
+</script>
+
+<figure class="art">
+  <img src="images/canyon-golden-hour.jpg" alt="A golden canyon at dawn with layered rock walls — a Vista Line Studios panorama">
+  <figcaption>Canyon Golden Hour — a Vista Line Studios panorama. A wide frame keeps the whole canyon wall. <a href="https://vistalinestudios.gumroad.com?utm_source=github_pages&utm_medium=guide_inline&utm_campaign=micro_tools&utm_content=crop-checker">See it in the shop</a>.</figcaption>
+</figure>
+
+<h2>Why a panorama is a crop</h2>
+
+<p>A panoramic ratio is wider than a camera sensor, so reaching it always means cutting something away — the sides, or the top and bottom. The question is never whether you can crop to 3:1. It is what you lose getting there, and whether enough pixels survive to print the size you want.</p>
+
+<p>A 12K panorama is 12,288 × 4,096 pixels — already 3:1, so nothing is cropped at all. A phone photo at 4,032 × 3,024 is 4:3, so reaching 3:1 means cutting the height down to 1,344 pixels — and a 4,032-pixel-wide print only reaches 13 inches at 300 DPI. The width is not the limit. The height is.</p>
+
+<h2>The three ratios</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Ratio</th><th>Shape</th><th>Best for</th></tr>
+</thead>
+<tbody>
+<tr><td>3:1</td><td>Long and low</td><td>Above a sofa, the long wall</td></tr>
+<tr><td>2:1</td><td>Wide</td><td>Bedrooms, hallways, smaller walls</td></tr>
+<tr><td>16:9</td><td>Widescreen</td><td>Samsung Frame TV, Art Mode</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Every Vista Line Studios ZIP carries a dedicated file for each ratio — 12K 3:1, 8K 2:1, 4K 16:9 — so nothing is ever cropped from the master to fit. If you are buying a download, check the pixel dimensions before you buy: <a href="panoramic-wall-art-digital-download.html">what to check before you buy a digital download</a> covers the traps. And once you know the ratio, <a href="how-big-can-i-print-a-12k-panorama.html">how big a 12K panorama prints</a> shows the size at each DPI, or <a href="dpi-calculator.html">the DPI calculator</a> checks any file at any width.</p>
+
+<p>Vista Line Studios panoramas are true 12K masters — 12,288 × 4,096 pixels, 300 DPI — in $8 CAD Standard and $14 CAD Premium.</p>
+
+<p class="shop-cta">Browse the collection: <a href="https://vistalinestudios.gumroad.com?utm_source=github_pages&utm_medium=guide_inline&utm_campaign=micro_tools&utm_content=crop-checker">vistalinestudios.gumroad.com</a></p>
+</article>
+</main>
+<footer class="site-footer">
+<p>Vista Line Studios — Panoramic wall art. One line. Every horizon.<br>
+<a href="https://vistalinestudios.gumroad.com?utm_source=github_pages&utm_medium=guide_inline&utm_campaign=micro_tools&utm_content=crop-checker">Shop on Gumroad</a></p>
+</footer>
+</body>
+</html>
