@@ -1,0 +1,65 @@
+name: Hub checks
+
+# Runs on every push to main: regenerates the sitemap, lints every page
+# for the required SEO tags, checks internal links, and pings IndexNow
+# (Bing) when the sitemap changes. Manual runs via workflow_dispatch.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate sitemap + lint pages + check links
+        run: python3 scripts/hub_checks.py --write-sitemap
+
+      - name: Commit sitemap if changed
+        id: sitemap
+        run: |
+          if git diff --quiet sitemap.xml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add sitemap.xml
+            git commit -m "chore: regenerate sitemap.xml"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ping IndexNow (Bing) when the sitemap changed
+        if: steps.sitemap.outputs.changed == 'true'
+        run: |
+          KEY=$(cat 64f98af8365027ca1a4c8200a3d78aa6.txt)
+          python3 - <<'PYEOF'
+          import json, re, urllib.request
+          sitemap = open("sitemap.xml").read()
+          urls = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+          key = open("64f98af8365027ca1a4c8200a3d78aa6.txt").read().strip()
+          payload = json.dumps({
+              "host": "vistalinestudios.github.io",
+              "key": key,
+              "keyLocation": f"https://vistalinestudios.github.io/{key}.txt",
+              "urlList": urls,
+          }).encode()
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=payload,
+              headers={"Content-Type": "application/json"},
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              print("IndexNow status:", resp.status, f"({len(urls)} urls)")
+          PYEOF
