@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPI Calculator — How Sharp Will My Print Be?</title>
+<meta name="description" content="Free DPI calculator: enter your image width in pixels and your print width in inches to get the DPI. 300 DPI is gallery sharp; 150 PPI holds up from across the room.">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://vistalinestudios.github.io/dpi-calculator.html">
+<meta property="og:title" content="DPI Calculator — How Sharp Will My Print Be?">
+<meta property="og:description" content="Free DPI calculator: enter your image width in pixels and your print width in inches to get the DPI. 300 DPI is gallery sharp; 150 PPI holds up from across the room.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vistalinestudios.github.io/dpi-calculator.html">
+<meta property="og:image" content="https://vistalinestudios.github.io/images/turquoise-alpine-lake.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://vistalinestudios.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "DPI Calculator",
+          "item": "https://vistalinestudios.github.io/dpi-calculator.html"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "DPI Calculator — Vista Line Studios",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CAD"
+      },
+      "description": "Free DPI calculator: enter an image width in pixels and a print width in inches to get the DPI, with a plain-English verdict on how sharp the print will look.",
+      "url": "https://vistalinestudios.github.io/dpi-calculator.html"
+    },
+    {
+      "@type": "WebPage",
+      "name": "DPI Calculator — How Sharp Will My Print Be?",
+      "url": "https://vistalinestudios.github.io/dpi-calculator.html",
+      "description": "Free DPI calculator: enter your image width in pixels and your print width in inches to get the DPI. 300 DPI is gallery sharp; 150 PPI holds up from across the room."
+    }
+  ]
+}
+</script>
+  <link rel="alternate" type="application/rss+xml" title="Vista Line Studios Guides" href="https://vistalinestudios.github.io/feed.xml">
+<style>
+.calc { background: #fff; border: 1px solid #141B33; padding: 20px; margin: 0 0 24px; }
+.calc label { display: block; font-weight: bold; margin: 14px 0 6px; }
+.calc label:first-child { margin-top: 0; }
+.calc input[type="number"] { width: 100%; max-width: 280px; padding: 10px 12px; font-size: 18px; border: 1px solid #141B33; font-family: Georgia, "Times New Roman", serif; }
+.calc .presets { margin: 4px 0 0; }
+.calc .presets button { margin: 6px 8px 0 0; padding: 8px 14px; font-size: 16px; font-family: Georgia, "Times New Roman", serif; background: #F5F1E8; color: #141B33; border: 1px solid #141B33; cursor: pointer; }
+.calc .presets button:hover, .calc .presets button.active { background: #141B33; color: #F5F1E8; }
+.calc .hint { font-size: 15px; color: #555; margin: 6px 0 0; }
+.calc-result { margin-top: 20px; padding: 16px 18px; background: #141B33; color: #F5F1E8; display: none; }
+.calc-result.show { display: block; }
+.calc-result .dpi { font-size: 40px; font-weight: bold; color: #FDCB58; line-height: 1.1; }
+.calc-result .verdict { font-size: 18px; margin-top: 6px; }
+.calc-result .maxwidth { font-size: 16px; margin-top: 10px; color: #F5F1E8; }
+.calc-result .maxwidth strong { color: #FDCB58; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <p class="brand"><a href="index.html">Vista Line Studios</a></p>
+  <p class="tagline">One line. Every horizon.</p>
+  <nav><a href="index.html">All guides</a></nav>
+</header>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Home</a> &gt; DPI Calculator</nav>
+<h1>DPI Calculator — How Sharp Will My Print Be?</h1>
+
+<p class="answer">Divide the image width in pixels by the print width in inches. 300 DPI is gallery sharp; 150 PPI holds up from across the room; below 100 the print softens. Enter your numbers below — the answer updates as you type.</p>
+
+<div class="follow-card">
+  <p><strong>Follow Vista Line Studios on Gumroad</strong> for new art + free samples.</p>
+  <p><a href="https://vistalinestudios.gumroad.com?utm_source=github_pages&utm_medium=follow_card&utm_campaign=hub&utm_content=dpi-calculator">Follow on Gumroad</a></p>
+</div>
+
+<div class="calc">
+  <label for="pixels">Image width (pixels)</label>
+  <input type="number" id="pixels" min="1" step="1" value="12288" inputmode="numeric">
+  <div class="presets">
+    <button type="button" data-px="12288" class="active">12K — 12,288 px</button>
+    <button type="button" data-px="8192">8K — 8,192 px</button>
+    <button type="button" data-px="3840">4K — 3,840 px</button>
+  </div>
+  <p class="hint">Use the 12K, 8K, or 4K button for a Vista Line Studios file, or type any pixel width.</p>
+
+  <label for="inches">Print width (inches)</label>
+  <input type="number" id="inches" min="1" step="0.5" value="41" inputmode="decimal">
+  <p class="hint">How wide you want the print — for example 41 inches for a 12K panorama at 300 DPI.</p>
+
+  <div class="calc-result" id="result" aria-live="polite">
+    <div class="dpi" id="dpiOut"></div>
+    <div class="verdict" id="verdictOut"></div>
+    <div class="maxwidth" id="maxOut"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var pxInput = document.getElementById('pixels');
+  var inInput = document.getElementById('inches');
+  var result = document.getElementById('result');
+  var dpiOut = document.getElementById('dpiOut');
+  var verdictOut = document.getElementById('verdictOut');
+  var maxOut = document.getElementById('maxOut');
+  var buttons = document.querySelectorAll('.presets button');
+
+  function verdict(dpi) {
+    if (dpi >= 300) return 'Gallery sharp — the 300 DPI line. Sharp nose-to-paper.';
+    if (dpi >= 200) return 'Sharp at arm\u2019s length.';
+    if (dpi >= 150) return 'Sharp from across the room — the large-print line.';
+    if (dpi >= 100) return 'Holds up from 6+ feet (the far wall). Soft up close.';
+    return 'Too low — the print will look soft. Print smaller, or use a larger file.';
+  }
+
+  function calc() {
+    var px = parseFloat(pxInput.value);
+    var inches = parseFloat(inInput.value);
+    if (!px || px <= 0 || !inches || inches <= 0) {
+      result.classList.remove('show');
+      return;
+    }
+    var dpi = px / inches;
+    var dpiRounded = Math.round(dpi);
+    dpiOut.textContent = dpiRounded + ' DPI';
+    verdictOut.textContent = verdict(dpiRounded);
+    var at300 = (px / 300).toFixed(1);
+    var at150 = (px / 150).toFixed(1);
+    maxOut.innerHTML = 'This file prints up to <strong>' + at300 +
+      ' inches</strong> wide at 300 DPI, and <strong>' + at150 +
+      ' inches</strong> at 150 PPI.';
+    result.classList.add('show');
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      buttons.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      pxInput.value = btn.getAttribute('data-px');
+      calc();
+    });
+  });
+  pxInput.addEventListener('input', function () {
+    buttons.forEach(function (b) { b.classList.remove('active'); });
+    calc();
+  });
+  inInput.addEventListener('input', calc);
+  calc();
+})();
+</script>
+
+<figure class="art">
+  <img src="images/turquoise-alpine-lake.jpg" alt="A turquoise alpine lake beneath snowy peaks — a Vista Line Studios panorama">
+  <figcaption>Turquoise Alpine Lake — a Vista Line Studios panorama. At 12K it prints 41 inches wide at 300 DPI. <a href="https://vistalinestudios.gumroad.com?utm_source=github_pages&utm_medium=guide_inline&utm_campaign=micro_tools&utm_content=dpi-calculator">See it in the shop</a>.</figcaption>
+</figure>
+
+<h2>How DPI works</h2>
+
+<p>DPI (dots per inch) is just division: the image width in pixels, divided by the print width in inches. A 12,288-pixel panorama printed 41 inches wide is 12,288 ÷ 41 = 300 DPI. The same file printed 82 inches wide is 150 PPI. The pixels never change — only the size you spread them across.</p>
+
+<p>Viewing distance decides what counts as sharp. A print you examine up close needs 300 DPI. A large print on the far wall is viewed from 6 feet away, where 150 PPI reads as sharp and even 128 PPI holds up. The eye cannot resolve more than the distance allows.</p>
+
+<h2>The verdict scale</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>DPI / PPI</th><th>How it holds up</th></tr>
+</thead>
+<tbody>
+<tr><td>300+</td><td>Gallery sharp, nose to the paper</td></tr>
+<tr><td>200–299</td><td>Sharp at arm's length</td></tr>
+<tr><td>150–199</td><td>Sharp from across the room — the large-print line</td></tr>
+<tr><td>100–149</td><td>Holds up from 6+ feet, the far wall</td></tr>
+<tr><td>Below 100</td><td>Too low — the print will look soft</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>For the full size table and the three file traps to check before you buy, see <a href="how-big-can-i-print-a-12k-panorama.html">how big can I print a 12K panorama</a>. Once you know the size, <a href="what-size-panoramic-print-above-a-sofa.html">what size print fits above a sofa</a> covers where it goes.</p>
+
+<p>Vista Line Studios panoramas are true 12K masters — 12,288 × 4,096 pixels, 300 DPI, with a dedicated file for each ratio (12K 3:1, 8K 2:1, 4K 16:9).</p>
+
+<p class="shop-cta">Browse the collection: <a href="https://vistalinestudios.gumroad.com?utm_source=github_pages&utm_medium=guide_inline&utm_campaign=micro_tools&utm_content=dpi-calculator">vistalinestudios.gumroad.com</a></p>
+</article>
+</main>
+<footer class="site-footer">
+<p>Vista Line Studios — Panoramic wall art. One line. Every horizon.<br>
+<a href="https://vistalinestudios.gumroad.com?utm_source=github_pages&utm_medium=guide_inline&utm_campaign=micro_tools&utm_content=dpi-calculator">Shop on Gumroad</a></p>
+</footer>
+</body>
+</html>
