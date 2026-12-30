@@ -20,7 +20,7 @@ REQUIRED_META = ["canonical", "og:title", "og:description", "og:image"]
 
 
 def pages():
-    return sorted(p for p in ROOT.glob("*.html") if p.name != "404.html")
+    return sorted(p for p in ROOT.glob("*.html") if p.name != "404.html" and not p.name.startswith("preview-"))
 
 
 def build_sitemap():
